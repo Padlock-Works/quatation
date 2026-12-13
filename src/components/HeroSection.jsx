@@ -10,14 +10,14 @@ const HeroSection = () => {
             Thoughtful digital services for growing businesses
         </p>
         <h1 className="hero-enter hero-enter-delay-1 max-w-5xl text-center text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
-            Professional Digital
+            Websites, Security & Booking Systems
             <span className="block bg-gradient-to-r from-orange-800 via-orange-700 to-red-800 bg-clip-text text-transparent">
-                Made Clear
+                For Kenyan Businesses
             </span>            
         </h1>
         <p className="hero-enter hero-enter-delay-2 mt-6 max-w-3xl text-center text-base leading-8 text-slate-600 sm:text-lg">
-            Explore website development, cybersecurity, and lodging booking systems.
-            See what your project could cost, compare options, and talk through the details with me.
+            I build business websites, provide practical security reviews, and create hotel and guesthouse booking systems in Kenya.
+            Compare your options and get a clear estimate starting at KES 15,000.
         </p>
         <div className="hero-enter hero-enter-delay-3 my-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
             <a href="#quotation-tool" className="rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 px-6 py-3 text-center font-semibold text-white shadow-lg shadow-orange-200 transition-transform hover:-translate-y-0.5">

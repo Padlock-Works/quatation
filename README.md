@@ -46,7 +46,15 @@ npm run build
 ```
 The output will be generated in the `dist/` directory.
 
-### 5. Adding a Service
+### 5. Search Indexing
+After deploying the website:
+1. Add `https://quatation.vercel.app/` as a property in [Google Search Console](https://search.google.com/search-console/).
+2. Submit `https://quatation.vercel.app/sitemap.xml`.
+3. Use URL Inspection to request indexing of the homepage.
+
+Search engines decide when and where to show pages, so indexing and rankings are not guaranteed.
+
+### 6. Adding a Service
 To add another service:
 1. Add its prices, options, and customer-facing labels in `src/constants/pricingEngine.js`.
 2. Add the service choice to `src/components/QuotationTool.jsx`.
@@ -57,6 +65,8 @@ To add another service:
 - `src/constants/pricingEngine.js`: Service options, prices, and estimate calculations.
 - `src/components/QuotationTool.jsx`: The main interactive component that handles state and UI rendering.
 - `src/constants/index.jsx`: General website content (testimonials, features, etc.).
+- `public/social-preview.png`: Branded image shown when the website link is shared.
+- `public/robots.txt` and `public/sitemap.xml`: Search crawler guidance and the public page list.
 
 ## License
 This project is open-source and available under the MIT License.

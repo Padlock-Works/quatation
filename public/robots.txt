@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quatation.vercel.app/sitemap.xml

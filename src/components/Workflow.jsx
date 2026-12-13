@@ -4,24 +4,20 @@ import { checklistItems } from "../constants";
 
 const Workflow = () => {
   return (
-    <div id="workflow" className="mt-20">
-      <h2 className="text-3xl sm:text-4xl lg:text-6xl text-center mt-6 tracking-wide">
-        Our Development
-        <span className="bg-gradient-to-r from-orange-500 to-orange-800 text-transparent bg-clip-text">
-          {" "}
-          Process.
-        </span>
+    <section id="workflow" className="mt-24 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+      <h2 className="text-center text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        A clear process, from first conversation to launch
       </h2>
-      <div className="flex flex-wrap justify-center">
+      <div className="mt-10 flex flex-wrap items-center justify-center">
         <div className="p-2 w-full lg:w-1/2">
-          <img src={codeImg} alt="image" />
+          <img src={codeImg} alt="Developer working through a web project" className="w-full rounded-lg" loading="lazy" />
         </div>
-        <div className="pt-12 w-full lg:w-1/2">
+        <div className="w-full pt-8 lg:w-1/2 lg:pl-10">
           {checklistItems.map((item, index) => (
             <div className="flex mb-12" key={index}>
               <div className="text-green-400 mx-6 bg-neutral-900 h-10 w-10 p-2 justify-center items-center rounded-full">
                 <CheckCircle2 />
-              </div>
+              </section>
               <div className="">
                 <h5 className="mt-1 mb-2 text-xl">
                     {item.title}

@@ -10,14 +10,22 @@ import QuotationTool from "./components/QuotationTool"
 function App() {
   return (
     <>
-      <Navbar /> 
-      <div className="max-w-7xl mx-auto pt-20 px-6">
+      <a
+        href="#main-content"
+        className="fixed left-4 top-4 z-[200] -translate-y-24 rounded-md bg-orange-600 px-4 py-3 text-white shadow-lg transition-transform focus:translate-y-0"
+      >
+        Skip to main content
+      </a>
+      <Navbar />
+      <main id="main-content" className="max-w-7xl mx-auto pt-20 px-6">
         <HeroSection />
         <QuotationTool />
         <FeatureSection />
         <Workflow />
         <Pricing />
         <Testimonials />
+      </main>
+      <div className="max-w-7xl mx-auto px-6">
         <Footer />
       </div>
     </>

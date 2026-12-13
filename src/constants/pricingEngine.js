@@ -8,8 +8,8 @@ export const SERVICES = {
     currency: "KES ",
     roi_statement: "A professional site increases conversion by up to 20%. This tool pays for itself through new leads.",
     basePrices: {
-      landing: { price: 8000, sample: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400", desc: "Clean, high-converting one-page site." },
-      corporate: { price: 25000, sample: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=400", desc: "Multi-page site for established brands." },
+      landing: { price: 8000, sample: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400", desc: "A focused, one-page website designed to communicate clearly and generate enquiries." },
+      corporate: { price: 25000, sample: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&q=80&w=400", desc: "A multi-page website for established businesses that need a complete online presence." },
       ecommerce: { price: 45000, sample: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&q=80&w=400", desc: "Full online store with M-Pesa checkout." },
       webapp: { price: 90000, sample: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=400", desc: "Custom software for your business needs." },
     },
@@ -64,11 +64,11 @@ export const SERVICES = {
     }
   },
   lodging_bms: {
-    title: "Lodging BMS",
+    title: "Lodging Booking System",
     currency: "KES ",
     roi_statement: "Preventing just 1 double-booking or missed reservation pays for this entire system in weeks.",
     basePrices: {
-      guesthouse: { price: 0, sample: "https://images.unsplash.com/photo-1549294413-26f195200c16?auto=format&fit=crop&q=80&w=400", desc: "Small guesthouse / AirBnb setup." },
+      guesthouse: { price: 0, sample: "https://images.unsplash.com/photo-1549294413-26f195200c16?auto=format&fit=crop&q=80&w=400", desc: "A compact booking setup for a small guesthouse or Airbnb." },
       hotel: { price: 0, sample: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=400", desc: "Full hotel management system." },
       lodge: { price: 0, sample: "https://images.unsplash.com/photo-1449156001935-d25a91bb5653?auto=format&fit=crop&q=80&w=400", desc: "Safari and eco-lodge specific modules." },
       hostel: { price: 0, sample: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&q=80&w=400", desc: "Multi-bed booking and dorm management." },
@@ -94,8 +94,8 @@ export const SERVICES = {
 };
 
 /**
- * Encapsulated Calculation Engine
- * Designed to prevent easy tampering by decoupling UI state from pricing values.
+ * Encapsulated calculation engine
+ * Keeps UI state separate from service data and quote calculations.
  */
 export const calculateServiceQuote = (serviceKey, config) => {
   const service = SERVICES[serviceKey];
@@ -103,54 +103,61 @@ export const calculateServiceQuote = (serviceKey, config) => {
 
   let dev = 0;
   let breakdown = [];
+  const safeConfig = config || {};
+  const selectedFeatures = safeConfig.features || {};
+  const selectedInfrastructure = safeConfig.infrastructure || {};
+  const selectedMonthly = safeConfig.monthly || {};
 
   // 1. Base Price + Multiplier
-  const baseData = service.basePrices[config.type] || { price: 0 };
+  const baseData = service.basePrices[safeConfig.type] || { price: 0 };
   const base = baseData.price;
   const multKey = Object.keys(service.multipliers)[0];
-  const mult = service.multipliers[multKey][config.multiplierValue] || 1;
-  const initialCost = base * mult;
+  const mult = service.multipliers[multKey][safeConfig.multiplierValue] || 1;
+  const initialCost = Number.isFinite(base * mult) ? base * mult : 0;
   dev += initialCost;
   
   if (initialCost > 0) {
-    breakdown.push({ name: `Base ${config.type} ${service.title}`, price: initialCost });
+    breakdown.push({ name: `Base ${safeConfig.type || "project"} ${service.title}`, price: initialCost });
   }
 
   // 2. Features
-  Object.keys(config.features).forEach(f => {
-    if (config.features[f] && service.features[f]) {
+  Object.keys(selectedFeatures).forEach(f => {
+    if (selectedFeatures[f] && Object.prototype.hasOwnProperty.call(service.features, f)) {
       let price = 0;
       const fData = service.features[f];
       
-      if (typeof fData === 'object' && config.type in fData) {
-        price = fData[config.type] * mult;
+      if (typeof fData === 'object' && fData !== null && safeConfig.type in fData) {
+        price = fData[safeConfig.type] * mult;
       } else {
         price = fData * mult;
       }
-      
-      dev += price;
-      breakdown.push({ name: `${f.replace(/_/g, ' ')}`, price });
+
+      const safePrice = Number.isFinite(price) ? price : 0;
+      dev += safePrice;
+      if (safePrice > 0) breakdown.push({ name: `${f.replace(/_/g, ' ')}`, price: safePrice });
     }
   });
 
-  // 3. Infrastructure / Setup (Once-off)
+  // 3. Infrastructure / Setup (one-off)
   let setup = 0;
   let setupBreakdown = [];
   Object.keys(service.infrastructure).forEach(infraKey => {
-    const selection = config.infrastructure[infraKey];
+    const selection = selectedInfrastructure[infraKey];
     const price = service.infrastructure[infraKey]?.[selection] || 0;
-    setup += price;
-    if (price > 0) setupBreakdown.push({ name: `${infraKey}: ${selection}`, price });
+    const safePrice = Number.isFinite(price) ? price : 0;
+    setup += safePrice;
+    if (safePrice > 0) setupBreakdown.push({ name: `${infraKey}: ${selection}`, price: safePrice });
   });
 
   // 4. Monthly Recurring
   let monthly = 0;
   let monthlyBreakdown = [];
   Object.keys(service.monthly).forEach(monthlyKey => {
-    const selection = config.monthly[monthlyKey];
+    const selection = selectedMonthly[monthlyKey];
     const price = service.monthly[monthlyKey]?.[selection] || 0;
-    monthly += price;
-    if (price > 0) monthlyBreakdown.push({ name: `${monthlyKey}: ${selection}`, price });
+    const safePrice = Number.isFinite(price) ? price : 0;
+    monthly += safePrice;
+    if (safePrice > 0) monthlyBreakdown.push({ name: `${monthlyKey}: ${selection}`, price: safePrice });
   });
 
   const total = dev + setup + (monthly * 12);

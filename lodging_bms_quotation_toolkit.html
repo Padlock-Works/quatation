@@ -47,7 +47,7 @@
 </style>
 
 <div class="wrap">
-  <h2 style="sr-only">Lodging BMS Quotation Toolkit</h2>
+  <h2 style="sr-only">Lodging Booking System Quotation</h2>
   <div class="tabs">
     <button class="tab active" onclick="showTab('quote')"><i class="ti ti-calculator" aria-hidden="true"></i> Quotation</button>
     <button class="tab" onclick="showTab('discover')"><i class="ti ti-clipboard-list" aria-hidden="true"></i> Discovery questions</button>
@@ -126,7 +126,7 @@
       <div class="price-grid">
         <div class="price-card">
           <div class="price-num" id="out-dev">0</div>
-          <div class="price-label">Development fee (once-off)</div>
+          <div class="price-label">Development fee (one-off)</div>
         </div>
         <div class="price-card">
           <div class="price-num" id="out-setup">0</div>
@@ -142,9 +142,9 @@
         </div>
       </div>
       <div class="breakdown" id="breakdown"></div>
-      <p class="note">Estimates in KES. Adjust based on your cost of living and competitive rates in your area. These are suggested ranges — use them as a starting floor.</p>
+      <p class="note">The values are estimates in Kenyan shillings. Final pricing should reflect the agreed scope and the property's requirements.</p>
     </div>
-    <button class="tab ask-btn" onclick="sendPrompt('Help me create a formal quotation document for a lodging client in Kenya based on the pricing in the quotation calculator')">Generate formal quote document ↗</button>
+    <button class="tab ask-btn" onclick="window.print()">Print quotation</button>
   </div>
 
   <!-- DISCOVERY QUESTIONS -->
@@ -168,12 +168,12 @@
       <div class="q-item">What is your rough budget for something like this — just so I can tailor what I recommend?</div>
 
       <div class="q-group-title">Features & priorities</div>
-      <div class="q-item">What is your single biggest pain point in managing bookings today?</div>
+      <div class="q-item">What is the biggest challenge in managing bookings today?</div>
       <div class="q-item">Do you want guests to be able to book and pay online themselves, or just staff managing reservations internally?</div>
       <div class="q-item">Do you accept M-Pesa? Would you want that integrated so payments appear automatically in the system?</div>
       <div class="q-item">Do you work with agents or OTAs (Booking.com, Airbnb)? Would you need the system to connect with them?</div>
     </div>
-    <button class="tab ask-btn" onclick="sendPrompt('Create a printable discovery questionnaire for visiting lodges and guesthouses to sell them a Django booking system')">Make a printable version ↗</button>
+    <button class="tab ask-btn" onclick="window.print()">Print discovery questions</button>
   </div>
 
   <!-- MARKETING TIPS -->
@@ -184,8 +184,8 @@
       <div class="tip-item">
         <div class="tip-icon blue"><i class="ti ti-walk" aria-hidden="true"></i></div>
         <div>
-          <div class="tip-title">Lead with the pain, not the technology</div>
-          <div class="tip-body">Don't open with "I build Django systems." Open with: "Do you ever lose a booking because it was written on paper and misplaced?" Make them feel the problem before you offer the solution.</div>
+          <div class="tip-title">Begin with the daily problem</div>
+          <div class="tip-body">Explain the difficulty of lost notes or double bookings before discussing software. A clear, practical example helps a customer understand why a booking system is useful.</div>
         </div>
       </div>
 
@@ -201,7 +201,7 @@
         <div class="tip-icon amber"><i class="ti ti-currency-dollar" aria-hidden="true"></i></div>
         <div>
           <div class="tip-title">Offer a starter tier to reduce friction</div>
-          <div class="tip-body">Small guesthouses fear big commitments. Offer a "basic local system" at a low once-off price to get your foot in the door. Upsell hosting, website, and online bookings later once they trust you.</div>
+          <div class="tip-body">Start with essential booking features for a small guesthouse. Hosting, a website, and online bookings can be added later if the property is ready for them.</div>
         </div>
       </div>
 
@@ -217,7 +217,7 @@
         <div class="tip-icon green"><i class="ti ti-award" aria-hidden="true"></i></div>
         <div>
           <div class="tip-title">Speak their language: "reduce lost revenue"</div>
-          <div class="tip-body">One double-booking or missed reservation can cost a lodge KES 3,000–10,000. Frame your system as preventing that loss. "My system pays for itself in 2 months" is a powerful closer.</div>
+          <div class="tip-body">A double booking or missed reservation can cost a lodge KES 3,000–10,000. Explain how accurate records can reduce avoidable losses.</div>
         </div>
       </div>
 
@@ -245,7 +245,7 @@
         </div>
       </div>
     </div>
-    <button class="tab ask-btn" onclick="sendPrompt('Write a short WhatsApp sales pitch I can send to a guesthouse owner after visiting them to sell my Django booking management system')">Write a WhatsApp pitch ↗</button>
+    <a class="tab ask-btn" href="https://wa.me/254111250188" target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a>
   </div>
 </div>
 

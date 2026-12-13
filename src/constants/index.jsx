@@ -1,55 +1,36 @@
 import { Code, Layout, ShieldCheck, Zap, MessageSquare, BarChart3 } from "lucide-react";
 
-import user1 from "../assets/profile-pictures/user1.jpg";
-import user2 from "../assets/profile-pictures/user2.jpg";
-import user3 from "../assets/profile-pictures/user3.jpg";
-import user4 from "../assets/profile-pictures/user4.jpg";
-import user5 from "../assets/profile-pictures/user5.jpg";
-import user6 from "../assets/profile-pictures/user6.jpg";
-
 export const navItems = [
     {label:"Features",href:"#features"},
     {label:"Workflow", href:"#workflow"},
     {label:"Pricing",href:"#pricing"},
-    {label:"Testimonials",href:"#testimonials"}
+    {label:"What to Expect",href:"#testimonials"}
 ]
 
-export const testimonials=[
+export const clientExpectations=[
     {
-        user:"John Doe",
-        company:"Stellar Solutions",
-        image:user1,
-        text:"The quotation tool helped me get a clear breakdown of costs for my corporate site. Very professional service and the final website exceeded expectations.",
+        title:"Clear Scope",
+        text:"You receive a defined quotation showing the features, one-off costs, and recurring costs before work begins.",
     },
     {
-        user: "Jane Smith",
-        company: "Blue Horizon Technologies",
-        image:user2,
-        text:"I love how transparent the pricing was from the start. The team's expertise in React and Tailwind made our e-commerce site incredibly fast.",
+        title:"Transparent Pricing",
+        text:"Configuration choices update the estimate, so you can see how each addition affects the overall cost.",
     },
     {
-        user:"David Johnson",
-        company: "Quantum Innovations",
-        image: user3,
-        text:"The discovery questions really helped me understand what I needed for my portfolio. The quotation was spot on and delivery was timely.",
+        title:"Practical Planning",
+        text:"Planning questions help identify priorities, technical requirements, deadlines, and the intended outcome.",
     },
     {
-        user:"Ronee Brown",
-        company:"Fusion Dynamics",
-        image:user4,
-        text:"Working with this team was a game-changer. They didn't just build a site; they provided a full toolkit to manage my digital presence.",
+        title:"Considered Design",
+        text:"The proposed solution is tailored to your operations rather than limited to a fixed template.",
     },
     {
-        user:"Michael Wilson",
-        company:"Visionary Creations",
-        image:user5,
-        text:"I've used many web devs before, but the clarity and professionalism here are unmatched. The quotation system is brilliant.",
+        title:"Responsive Delivery",
+        text:"The finished experience is reviewed across common screen sizes and supported browsers.",
     },
     {
-        user:"Emily Davis",
-        company:"Synergy Systems",
-        image:user6,
-        text:"The team went above and beyond. From initial quote to final deployment, every step was documented and transparent.",
+        title:"Straightforward Support",
+        text:"Maintenance and support options are stated clearly, including response expectations and recurring charges.",
     }
 ]
 
@@ -108,58 +89,58 @@ export const checklistItems = [
 export const pricingOptions = [
     {
         title:"Starter",
-        price:"$500",
+        price:"KES 50,000",
         features:[
             "Single Page Landing",
             "Responsive Design",
             "Contact Form",
-            "1 Month Support",
+            "1 Month of Support",
         ]
     },
     {
         title:"Professional",
-        price:"$1,500",
+        price:"KES 150,000",
         features:[
             "Up to 5 Pages",
             "Custom UI/UX Design",
             "CMS Integration",
-            "3 Months Support"
+            "3 Months of Support"
         ]
     },
     {
         title:"E-commerce",
-        price:"$3,000",
+        price:"KES 300,000",
         features:[
             "Full Store Setup",
             "Payment Integration",
             "Inventory Management",
-            "6 Months Support"
+            "6 Months of Support"
         ]
     }
 
 ]
 
 export const resourcesLinks =[
-    {href:"#",text:"Quotation Guide"},
-    {href:"#", text:"Portfolio"},
-    {href:"#", text:"Services"},
-    {href:"#", text:"Blog"},
-    {href:"#",text:"Contact Us"},
+    {href:"#quotation-tool",text:"Build a Quotation"},
+    {href:"#workflow", text:"Our Process"},
+    {href:"#features", text:"Services"},
+    {href:"#pricing", text:"Packages"},
+    {href:"https://wa.me/254111250188",text:"Contact Us"},
 ]
 
 
 export const platformLinks= [
-    {href:"#",text:"React"},
-    {href:"#", text:"Next.js"},
-    {href:"#", text:"Tailwind CSS"},
-    {href:"#", text:"Node.js"},
-    {href:"#", text:"PostgreSQL"}
+    {href:"#features",text:"Websites"},
+    {href:"#quotation-tool", text:"Booking Systems"},
+    {href:"#quotation-tool", text:"Security Audits"},
+    {href:"#workflow", text:"Maintenance"},
+    {href:"#workflow", text:"Hosting"}
 ]
 
 export const  communityLinks = [
-    {href:"#", text:"LinkedIn"},
-    {href:"#", text:"GitHub"},
-    {href:"#", text:"Twitter"},
-    {href:"#",text:"Instagram"},
-    {href:"#", text:"Email"}
+    {href:"https://wa.me/254111250188", text:"WhatsApp"},
+    {href:"#quotation-tool", text:"Build a Quotation"},
+    {href:"#testimonials", text:"What to Expect"},
+    {href:"#pricing", text:"Pricing"},
+    {href:"#workflow", text:"Workflow"}
 ]

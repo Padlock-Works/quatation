@@ -10,111 +10,111 @@ export const navItems = [
 export const clientExpectations=[
     {
         title:"Clear Scope",
-        text:"You receive a defined quotation showing the features, one-off costs, and recurring costs before work begins.",
+        text:"You receive a clear price estimate showing what is included, the upfront cost, and any monthly costs before work begins.",
     },
     {
         title:"Transparent Pricing",
-        text:"Configuration choices update the estimate, so you can see how each addition affects the overall cost.",
+        text:"Choose the options that suit your business and see how they affect the price.",
     },
     {
         title:"Practical Planning",
-        text:"Planning questions help identify priorities, technical requirements, deadlines, and the intended outcome.",
+        text:"A few practical questions help us understand your goals, budget, and preferred timing.",
     },
     {
         title:"Considered Design",
-        text:"The proposed solution is tailored to your operations rather than limited to a fixed template.",
+        text:"Your website or system is planned around how your business serves its customers.",
     },
     {
         title:"Responsive Delivery",
-        text:"The finished experience is reviewed across common screen sizes and supported browsers.",
+        text:"Your website or system is checked on phones, tablets, and computers before handover.",
     },
     {
         title:"Straightforward Support",
-        text:"Maintenance and support options are stated clearly, including response expectations and recurring charges.",
+        text:"Any ongoing support and monthly costs are explained clearly before you decide.",
     }
 ]
 
 export const features = [
     {
         icon:<Code/>,
-        text: "Custom Development",
-        description:"High-quality, clean code tailored to your specific business needs and goals."
+        text: "Tools Built for Your Business",
+        description:"Websites and online tools planned around your services, customers, and day-to-day work."
     },
     {
         icon:<Layout/>,
-        text:"Responsive Design",
-        description:"Websites that look and perform beautifully on all devices, from mobiles to desktops."
+        text:"Works on Every Screen",
+        description:"A clear, easy-to-use experience on phones, tablets, and computers."
     },
     {
         icon:<ShieldCheck/>,
-        text:"Secure by Default",
-        description:"Implementing industry-standard security protocols to protect your data and users.",
+        text:"Protect Your Business",
+        description:"Practical steps to help keep your business information and customers safer.",
     },
     {
         icon:<Zap/>,
-        text:"High Performance",
-        description:"Optimized loading speeds and smooth interactions for the best user experience."
+        text:"Fast and Easy to Use",
+        description:"Pages load quickly and make it simple for customers to find what they need."
     },
     {
         icon:<MessageSquare/>,
-        text:"Consultation & Support",
-        description:"Expert advice throughout the development process and reliable post-launch support.",
+        text:"Personal Guidance",
+        description:"Talk through your goals, choices, and support needs with me from start to finish.",
     },
     {
         icon:<BarChart3/>,
-        text:"SEO Optimized",
-        description:"Built with SEO best practices to help your website rank better on search engines."
+        text:"Easier to Find Online",
+        description:"Clear page titles and helpful content give search engines a better understanding of your business."
     }
 ]
 
 export const checklistItems = [
     {
-        title:"Discovery & Strategy",
-        description:"We start by understanding your goals and planning the perfect structure for your site."
+        title:"Understand Your Goals",
+        description:"We talk about your business, customers, budget, and what you want the website or system to achieve."
     },
     {
-        title:"Design & Prototyping",
-        description:"Visualizing your website before a single line of code is written to ensure alignment."
+        title:"Agree on the Plan",
+        description:"We decide what to include, how it should look, and what the price and timeline will be."
     },
     {
-        title: "Development & Testing",
-        description:"Building your site with modern tech stacks and rigorous quality assurance."
+        title: "Build and Review",
+        description:"I create the agreed website or system and check that its key features work as expected."
     },
     {
-        title:"Deployment & Launch",
-        description:"Going live on your preferred hosting with full optimization and final checks."
+        title:"Launch and Handover",
+        description:"Your website or system goes live, and I show you how to use it."
     }
 ]
 
 export const pricingOptions = [
     {
         title:"Starter",
-        price:"KES 50,000",
+        price:"From KES 15,000",
         features:[
-            "Single Page Landing",
-            "Responsive Design",
-            "Contact Form",
-            "1 Month of Support",
+            "One-page business website",
+            "Works on phones and computers",
+            "Customer enquiry form",
+            "First month of support",
         ]
     },
     {
-        title:"Professional",
+        title:"Business",
         price:"KES 150,000",
         features:[
-            "Up to 5 Pages",
-            "Custom UI/UX Design",
-            "CMS Integration",
-            "3 Months of Support"
+            "Up to 5 website pages",
+            "Design tailored to your business",
+            "Update text and photos yourself",
+            "3 months of support"
         ]
     },
     {
-        title:"E-commerce",
+        title:"Online Store",
         price:"KES 300,000",
         features:[
-            "Full Store Setup",
-            "Payment Integration",
-            "Inventory Management",
-            "6 Months of Support"
+            "Online product catalogue",
+            "Customer payment options",
+            "Stock tracking",
+            "6 months of support"
         ]
     }
 

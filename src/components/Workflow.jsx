@@ -14,23 +14,25 @@ const Workflow = () => {
         </div>
         <div className="w-full pt-8 lg:w-1/2 lg:pl-10">
           {checklistItems.map((item, index) => (
-            <div className="flex mb-12" key={index}>
-              <div className="text-green-400 mx-6 bg-neutral-900 h-10 w-10 p-2 justify-center items-center rounded-full">
-                <CheckCircle2 />
-              </section>
-              <div className="">
-                <h5 className="mt-1 mb-2 text-xl">
+            <div className="scroll-reveal mb-8" style={{ "--reveal-delay": `${index * 80}ms` }} key={item.title}>
+              <div className="flex">
+                <div className="text-green-400 mx-6 bg-neutral-900 h-10 w-10 p-2 justify-center items-center rounded-full">
+                  <CheckCircle2 />
+                </div>
+                <div>
+                  <h3 className="mt-1 mb-2 text-xl font-semibold text-slate-900">
                     {item.title}
-                </h5>
-                <p className="text-md text-neutral-500">
+                  </h3>
+                  <p className="text-md text-neutral-500">
                     {item.description}
-                </p>
+                  </p>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -1,15 +1,15 @@
-# WebQuote - Multi-Service Quotation Platform
+# WebQuote - Clear Project Estimates
 
-WebQuote is a professional quotation and pricing platform for web development, cybersecurity, and lodging booking systems.
+WebQuote helps businesses explore the cost of a new website, a practical security review, or a booking system for a hotel or guesthouse. Estimates start at KES 15,000. The final price is confirmed after the project details and selected options are agreed.
 
 ## Features
 
-- **Multiple Services:** Choose Web Development, Cybersecurity, or Lodging Booking Systems.
-- **Interactive Pricing Engine:** Dynamic calculations based on project scale, features, and infrastructure.
-- **Planning Questions:** Practical prompts to guide client discovery conversations.
-- **Project Guidance:** Clear recommendations tailored to each service.
-- **Centralized Pricing Engine:** Service types, rates, and calculations are maintained in one decoupled engine.
-- **Responsive Design:** Fully optimized for mobile use during live client demos.
+- **Services for Growing Businesses:** Compare business websites, security reviews, and hotel or guesthouse booking systems.
+- **Clear Price Estimate:** See how project size and selected options affect upfront and monthly costs.
+- **Easy-to-understand Choices:** Compare options explained in everyday language.
+- **Helpful Planning:** Use practical questions to clarify business needs, budget, and timing.
+- **Easy to Share:** Copy an estimate or discuss it over WhatsApp.
+- **Works on Any Screen:** Review options on a phone, tablet, or computer.
 
 ## Setup Instructions
 
@@ -46,15 +46,15 @@ npm run build
 ```
 The output will be generated in the `dist/` directory.
 
-### 5. Adding New Services
-The platform is designed for easy extension. To add a new service (for example, Graphic Design):
-1. Open `src/constants/pricingEngine.js`.
-2. Add a new service entry to the `SERVICES` object following the established schema.
-3. The UI will automatically detect and render the new service option.
+### 5. Adding a Service
+To add another service:
+1. Add its prices, options, and customer-facing labels in `src/constants/pricingEngine.js`.
+2. Add the service choice to `src/components/QuotationTool.jsx`.
+3. Check that the quote labels and calculations are clear and accurate.
 
 ## Project Structure
 
-- `src/constants/pricingEngine.js`: The "brain" of the app. Contains all pricing data and calculation logic.
+- `src/constants/pricingEngine.js`: Service options, prices, and estimate calculations.
 - `src/components/QuotationTool.jsx`: The main interactive component that handles state and UI rendering.
 - `src/constants/index.jsx`: General website content (testimonials, features, etc.).
 

@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import Navbar from "./components/Navbar"
 import HeroSection from "./components/HeroSection"
 import FeatureSection from "./components/FeatureSection"
@@ -8,6 +9,35 @@ import Footer from "./components/Footer"
 import QuotationTool from "./components/QuotationTool"
 
 function App() {
+  useEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      return undefined
+    }
+
+    const revealElements = document.querySelectorAll(".scroll-reveal")
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible")
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" },
+    )
+
+    revealElements.forEach((element) => {
+      element.classList.add("scroll-reveal-ready")
+      observer.observe(element)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <>
       <a

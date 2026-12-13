@@ -118,11 +118,13 @@ const QuotationTool = () => {
     if (!quoteResult) return;
 
     const summary = [
-      `${serviceData.title} quotation`,
-      `Client: ${config.clientName || "To be confirmed"}`,
-      `Initial investment: ${fmt(quoteResult.totalOnceOff)}`,
-      `Monthly operations: ${fmt(quoteResult.monthly)}`,
-      `Year 1 total: ${fmt(quoteResult.total)}`,
+      `${serviceData.title} price estimate`,
+      `Business or project: ${config.clientName || "To be confirmed"}`,
+      `Upfront cost: ${fmt(quoteResult.totalOnceOff)}`,
+      `Monthly cost: ${fmt(quoteResult.monthly)}`,
+      `Estimated first-year cost: ${fmt(quoteResult.total)}`,
+      "",
+      "This estimate may change after we confirm the project details.",
     ].join("\n");
 
     try {
@@ -143,18 +145,21 @@ const QuotationTool = () => {
     const total = fmt(quoteResult.total);
     const service = serviceData.title;
     
-    let message = `*PROPOSAL SUMMARY: ${service}*\n`;
+    let message = `*PRICE ESTIMATE: ${service}*\n`;
     message += `-----------------------------------\n`;
     message += `*For:* ${client}\n`;
-    message += `*Total Estimate:* ${total}\n\n`;
-    message += `*Breakdown:*\n`;
+    message += `*Estimated first-year cost:* ${total}\n\n`;
+    message += `*Upfront project costs:*\n`;
     quoteResult.breakdown.forEach(item => {
       message += `- ${item.name}: ${fmt(item.price)}\n`;
     });
-    message += `- Setup & Deployment: ${fmt(quoteResult.setup)}\n`;
-    message += `- Yearly Maintenance: ${fmt(quoteResult.monthly * 12)}\n\n`;
-    message += `_This quote was generated on WebQuote Toolkit._\n`;
-    message += `*Next Step:* Please let me know when we can discuss the implementation details.`;
+    quoteResult.setupBreakdown.forEach(item => {
+      message += `- ${item.name}: ${fmt(item.price)}\n`;
+    });
+    message += `\n*Monthly costs:* ${fmt(quoteResult.monthly)}\n`;
+    message += `*Estimated first-year costs:* ${fmt(quoteResult.monthly * 12)}\n\n`;
+    message += `_This is an estimate. The final price will be confirmed after we agree on the project details._\n`;
+    message += `*Next step:* Let me know a convenient time to discuss your goals and priorities.`;
 
     const encodedMessage = encodeURIComponent(message);
     setFeedback("Opening WhatsApp with your quotation...");
@@ -169,14 +174,18 @@ const QuotationTool = () => {
       <p className="sr-only" role="status" aria-live="polite">
         {feedback}
       </p>
-      <div className="flex justify-end mb-4">
-        <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full p-1">
+      <div className="mb-4 flex w-full justify-end">
+        <div
+          role="group"
+          aria-label="Choose language"
+          className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm"
+        >
           <button 
             type="button"
             onClick={() => setLang("en")}
             aria-label="Use English"
             aria-pressed={lang === "en"}
-            className={`px-3 py-1 rounded-full text-[10px] font-bold transition-all ${lang === "en" ? "bg-orange-700 text-white" : "text-neutral-500"}`}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-xs font-semibold transition-colors ${lang === "en" ? "bg-orange-700 text-white hover:bg-orange-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
           >
             EN
           </button>
@@ -185,7 +194,7 @@ const QuotationTool = () => {
             onClick={() => setLang("sw")}
             aria-label="Use Swahili"
             aria-pressed={lang === "sw"}
-            className={`px-3 py-1 rounded-full text-[10px] font-bold transition-all ${lang === "sw" ? "bg-orange-700 text-white" : "text-neutral-500"}`}
+            className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-xs font-semibold transition-colors ${lang === "sw" ? "bg-orange-700 text-white hover:bg-orange-800" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
           >
             SW
           </button>
@@ -204,10 +213,10 @@ const QuotationTool = () => {
           aria-checked={currentService === "web_dev"}
           onClick={() => setCurrentService("web_dev")}
           className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold uppercase tracking-wider transition-all ${
-            currentService === "web_dev" ? "bg-orange-600 border-orange-500 text-white" : "border-neutral-700 text-neutral-500 hover:border-neutral-400"
+            currentService === "web_dev" ? "bg-orange-700 border-orange-800 text-white" : "border-neutral-700 text-neutral-500 hover:border-neutral-400"
           }`}
         >
-          <Globe size={14} /> Web Development
+          <Globe size={14} /> Business Website
         </button>
         <button
           type="button"
@@ -215,10 +224,10 @@ const QuotationTool = () => {
           aria-checked={currentService === "cybersecurity"}
           onClick={() => setCurrentService("cybersecurity")}
           className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs font-semibold uppercase tracking-wider transition-all ${
-            currentService === "cybersecurity" ? "bg-red-600 border-red-500 text-white" : "border-neutral-700 text-neutral-500 hover:border-neutral-400"
+            currentService === "cybersecurity" ? "bg-red-700 border-red-800 text-white" : "border-neutral-700 text-neutral-500 hover:border-neutral-400"
           }`}
         >
-          <ShieldAlert size={14} /> Cybersecurity
+          <ShieldAlert size={14} /> Business Security
         </button>
         <button
           type="button"
@@ -229,15 +238,17 @@ const QuotationTool = () => {
             currentService === "lodging_bms" ? "bg-blue-600 border-blue-500 text-white" : "border-neutral-700 text-neutral-500 hover:border-neutral-400"
           }`}
         >
-          <Hotel size={14} /> Lodging Systems
+          <Hotel size={14} /> Booking System
         </button>
       </div>
 
-      <div className="flex justify-center gap-4 mb-8 flex-wrap">
+      <div className="flex justify-center gap-4 mb-8 flex-wrap" role="tablist" aria-label="Quotation workspace">
         <button
           type="button"
+          id="tab-quote"
           role="tab"
           aria-selected={activeTab === "quote"}
+          aria-controls="quotation-panel"
           onClick={() => setActiveTab("quote")}
           className={`flex items-center gap-2 px-6 py-2 rounded-lg border transition-all ${
             activeTab === "quote" ? "bg-neutral-800 border-neutral-600 text-white" : "border-neutral-700 text-neutral-400 hover:border-neutral-500"
@@ -247,8 +258,10 @@ const QuotationTool = () => {
         </button>
         <button
           type="button"
+          id="tab-discover"
           role="tab"
           aria-selected={activeTab === "discover"}
+          aria-controls="quotation-panel"
           onClick={() => setActiveTab("discover")}
           className={`flex items-center gap-2 px-6 py-2 rounded-lg border transition-all ${
             activeTab === "discover" ? "bg-neutral-800 border-neutral-600 text-white" : "border-neutral-700 text-neutral-400 hover:border-neutral-500"
@@ -258,8 +271,10 @@ const QuotationTool = () => {
         </button>
         <button
           type="button"
+          id="tab-marketing"
           role="tab"
           aria-selected={activeTab === "marketing"}
+          aria-controls="quotation-panel"
           onClick={() => setActiveTab("marketing")}
           className={`flex items-center gap-2 px-6 py-2 rounded-lg border transition-all ${
             activeTab === "marketing" ? "bg-neutral-800 border-neutral-600 text-white" : "border-neutral-700 text-neutral-400 hover:border-neutral-500"
@@ -269,7 +284,12 @@ const QuotationTool = () => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8" role="tabpanel">
+      <div
+        id="quotation-panel"
+        className="grid grid-cols-1 lg:grid-cols-2 gap-8"
+        role="tabpanel"
+        aria-labelledby={`tab-${activeTab}`}
+      >
         {activeTab === "quote" && quoteResult && (
           <>
             <div className="bg-neutral-900 rounded-xl p-6 border border-neutral-800 shadow-2xl">
@@ -289,6 +309,7 @@ const QuotationTool = () => {
                 <input
                   id="client-name"
                   type="text"
+                  autoComplete="organization"
                   placeholder={lang === 'sw' ? "Mfano: Hoteli ya Acme" : "For example: Acme Guesthouse"}
                   value={config.clientName}
                   onChange={(e) => setConfig(prev => ({ ...prev, clientName: e.target.value }))}
@@ -298,8 +319,10 @@ const QuotationTool = () => {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
-                  <label className="block text-sm text-neutral-400 mb-2 flex justify-between items-center">
-                    <span>{currentService === 'lodging_bms' ? 'Property Type' : 'Project Type'}</span>
+                  <div className="mb-2 flex min-h-11 items-center justify-between gap-2">
+                    <label htmlFor="project-type" className="text-sm text-neutral-400">
+                      {currentService === 'lodging_bms' ? t.property_type : t.project_type}
+                    </label>
                     <button 
                       type="button"
                       onClick={() => setShowSample(true)}
@@ -307,28 +330,30 @@ const QuotationTool = () => {
                     >
                       <ExternalLink size={10} /> {t.view_sample}
                     </button>
-                  </label>
+                  </div>
                   <select
+                    id="project-type"
                     value={config.type}
                     onChange={(e) => setConfig(prev => ({ ...prev, type: e.target.value }))}
                     className="w-full bg-neutral-800 border border-neutral-700 rounded-md p-2 text-white"
                   >
                     {Object.keys(serviceData.basePrices).map(k => (
-                      <option key={k} value={k}>{k.charAt(0).toUpperCase() + k.slice(1)}</option>
+                      <option key={k} value={k}>{serviceData.labels.types[k] || k}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm text-neutral-400 mb-2">
-                    Scale ({Object.keys(serviceData.multipliers)[0]})
+                  <label htmlFor="project-scale" className="block text-sm text-neutral-400 mb-2">
+                    {serviceData.labels.scale}
                   </label>
                   <select
+                    id="project-scale"
                     value={config.multiplierValue}
                     onChange={(e) => setConfig(prev => ({ ...prev, multiplierValue: e.target.value }))}
                     className="w-full bg-neutral-800 border border-neutral-700 rounded-md p-2 text-white"
                   >
                     {Object.keys(serviceData.multipliers[Object.keys(serviceData.multipliers)[0]]).map(k => (
-                      <option key={k} value={k}>{k} {Object.keys(serviceData.multipliers)[0]}</option>
+                      <option key={k} value={k}>{serviceData.labels.scaleOptions[k] || k}</option>
                     ))}
                   </select>
                 </div>
@@ -343,13 +368,13 @@ const QuotationTool = () => {
                         type="checkbox"
                         checked={config.features[f] || false}
                         onChange={() => toggleFeature(f)}
-                        className="sr-only"
+                        className="peer sr-only"
                       />
-                      <div className={`w-10 h-5 rounded-full transition-colors ${config.features[f] ? (currentService === 'web_dev' ? 'bg-orange-600' : currentService === 'cybersecurity' ? 'bg-red-600' : 'bg-blue-600') : 'bg-neutral-700'}`}></div>
+                      <div className={`h-5 w-10 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500 peer-focus-visible:ring-offset-2 ${config.features[f] ? (currentService === 'web_dev' ? 'bg-orange-600' : currentService === 'cybersecurity' ? 'bg-red-600' : 'bg-blue-600') : 'bg-neutral-700'}`}></div>
                       <div className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform ${config.features[f] ? 'translate-x-5' : ''}`}></div>
                     </div>
                     <span className="text-neutral-400 group-hover:text-neutral-200 transition-colors text-sm">
-                      {f.replace(/_/g, ' ').charAt(0).toUpperCase() + f.replace(/_/g, ' ').slice(1)}
+                      {serviceData.labels.features[f] || f.replace(/_/g, " ")}
                     </span>
                   </label>
                 ))}
@@ -359,28 +384,34 @@ const QuotationTool = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {Object.keys(serviceData.infrastructure).map(infraKey => (
                   <div key={infraKey}>
-                    <label className="block text-xs text-neutral-500 mb-2 uppercase">{infraKey}</label>
+                    <label htmlFor={`infrastructure-${infraKey}`} className="block text-xs text-neutral-500 mb-2 uppercase">
+                      {serviceData.labels.infrastructure[infraKey] || infraKey}
+                    </label>
                     <select
+                      id={`infrastructure-${infraKey}`}
                       value={config.infrastructure[infraKey]}
                       onChange={(e) => updateInfra(infraKey, e.target.value)}
                       className="w-full bg-neutral-800 border border-neutral-700 rounded-md p-2 text-white text-sm"
                     >
                       {Object.keys(serviceData.infrastructure[infraKey]).map(opt => (
-                        <option key={opt} value={opt}>{opt.charAt(0).toUpperCase() + opt.slice(1)}</option>
+                        <option key={opt} value={opt}>{serviceData.labels.infrastructureOptions[infraKey]?.[opt] || opt}</option>
                       ))}
                     </select>
                   </div>
                 ))}
                 {Object.keys(serviceData.monthly).map(monthlyKey => (
                   <div key={monthlyKey}>
-                    <label className="block text-xs text-neutral-500 mb-2 uppercase">{monthlyKey} Plan</label>
+                    <label htmlFor={`monthly-${monthlyKey}`} className="block text-xs text-neutral-500 mb-2 uppercase">
+                      {serviceData.labels.monthly[monthlyKey] || monthlyKey}
+                    </label>
                     <select
+                      id={`monthly-${monthlyKey}`}
                       value={config.monthly[monthlyKey]}
                       onChange={(e) => updateMonthly(monthlyKey, e.target.value)}
                       className="w-full bg-neutral-800 border border-neutral-700 rounded-md p-2 text-white text-sm"
                     >
                       {Object.keys(serviceData.monthly[monthlyKey]).map(opt => (
-                        <option key={opt} value={opt}>{opt.charAt(0).toUpperCase() + opt.slice(1)}</option>
+                        <option key={opt} value={opt}>{serviceData.labels.monthlyOptions[monthlyKey]?.[opt] || opt}</option>
                       ))}
                     </select>
                   </div>
@@ -401,7 +432,7 @@ const QuotationTool = () => {
                 </button>
               </h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-1 gap-4 mb-8 xl:grid-cols-3">
                 <div className={`${currentService === 'web_dev' ? 'bg-orange-900/20 border-orange-800/50' : currentService === 'cybersecurity' ? 'bg-red-900/20 border-red-800/50' : 'bg-blue-900/20 border-blue-800/50'} p-4 rounded-lg text-center border col-span-1 md:col-span-1`}>
                   <div className={`${currentService === 'web_dev' ? 'text-orange-500' : currentService === 'cybersecurity' ? 'text-red-500' : 'text-blue-500'} text-2xl font-bold`}>{fmt(quoteResult.totalOnceOff)}</div>
                   <div className="text-xs text-neutral-300 mt-1 uppercase font-semibold">{t.initial_investment}</div>
@@ -422,15 +453,15 @@ const QuotationTool = () => {
                   <div>
                     <h4 className="text-[10px] font-bold text-neutral-500 mb-2 uppercase tracking-widest">{t.breakdown}</h4>
                     {quoteResult.breakdown.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-xs text-neutral-400 mb-1">
-                        <span className="capitalize">{item.name}</span>
-                        <span className="font-mono">{fmt(item.price)}</span>
+                      <div key={idx} className="mb-1 flex min-w-0 justify-between gap-3 text-xs text-neutral-400">
+                        <span className="min-w-0 break-words capitalize">{item.name}</span>
+                        <span className="shrink-0 font-mono tabular-nums">{fmt(item.price)}</span>
                       </div>
                     ))}
                     {quoteResult.setupBreakdown.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-xs text-neutral-400 mb-1">
-                        <span className="capitalize">{item.name}</span>
-                        <span className="font-mono">{fmt(item.price)}</span>
+                      <div key={idx} className="mb-1 flex min-w-0 justify-between gap-3 text-xs text-neutral-400">
+                        <span className="min-w-0 break-words capitalize">{item.name}</span>
+                        <span className="shrink-0 font-mono tabular-nums">{fmt(item.price)}</span>
                       </div>
                     ))}
                   </div>
@@ -439,14 +470,14 @@ const QuotationTool = () => {
                   <div className="border-t border-neutral-800 pt-3">
                     <h4 className="text-[10px] font-bold text-neutral-500 mb-2 uppercase tracking-widest">{t.monthly_breakdown}</h4>
                     {quoteResult.monthlyBreakdown.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-xs text-neutral-400 mb-1">
-                        <span className="capitalize">{item.name}</span>
-                        <span className="font-mono">{fmt(item.price)}/mo</span>
+                      <div key={idx} className="mb-1 flex min-w-0 justify-between gap-3 text-xs text-neutral-400">
+                        <span className="min-w-0 break-words capitalize">{item.name}</span>
+                        <span className="shrink-0 font-mono tabular-nums">{fmt(item.price)}/mo</span>
                       </div>
                     ))}
-                    <div className="flex justify-between text-sm text-neutral-300 border-t border-neutral-800 pt-2 mt-2 font-bold italic">
+                    <div className="mt-2 flex min-w-0 justify-between gap-3 border-t border-neutral-800 pt-2 text-sm font-bold italic text-neutral-300">
                       <span>{t.recurring}</span>
-                      <span className="font-mono">{fmt(quoteResult.monthly)}/mo</span>
+                      <span className="shrink-0 font-mono tabular-nums">{fmt(quoteResult.monthly)}/mo</span>
                     </div>
                   </div>
                 </div>
@@ -478,7 +509,7 @@ const QuotationTool = () => {
               </div>
               
               <p className="text-[9px] text-neutral-600 mt-4 text-center italic">
-                Estimates are generated locally and can be reviewed before sharing.
+                This is an estimate; the final price will be confirmed after we discuss your project.
               </p>
             </div>
           </>
@@ -497,14 +528,14 @@ const QuotationTool = () => {
                 </h4>
                 <ul className="space-y-4">
                   {(currentService === 'lodging_bms' ? [
-                    "How do you currently track reservations — phone, WhatsApp, or paper?",
-                    "Do you ever lose bookings or have double-booking problems?",
-                    "How do guests find you? (Walk-in, Booking.com, social media)",
-                    "Has anyone here used a booking or hotel software before?"
+                    "How do you currently keep track of reservations?",
+                    "Do you ever miss a booking or reserve the same room twice?",
+                    "How do guests usually find and contact you?",
+                    "What takes the most time when managing rooms and guest details?"
                   ] : [
-                    currentService === 'web_dev' ? "What is the primary conversion goal?" : "What is the critical asset being protected?",
-                    currentService === 'web_dev' ? "Who are the key competitors in your niche?" : "What are your primary regulatory compliance requirements?",
-                    "What is the expected project lifecycle?"
+                    currentService === 'web_dev' ? "What should customers be able to do on your website?" : "Which business information or services are most important to protect?",
+                    currentService === 'web_dev' ? "Who are your main customers, and what do they need to know?" : "Are there any customer, legal, or industry requirements to keep in mind?",
+                    "When would you like the work to be ready?"
                   ]).map((q, i) => (
                     <li key={i} className={`text-neutral-400 bg-neutral-800/50 p-4 rounded-lg border-l-2 ${currentService === 'web_dev' ? 'border-orange-700' : currentService === 'cybersecurity' ? 'border-red-700' : 'border-blue-700'}`}>
                       {q}
@@ -514,18 +545,18 @@ const QuotationTool = () => {
               </section>
               <section>
                 <h4 className="text-neutral-200 font-bold mb-4 flex items-center gap-2 uppercase text-xs tracking-widest">
-                  {currentService === 'lodging_bms' ? "Features & Priorities" : "Technical Landscape"}
+                  {currentService === 'lodging_bms' ? "Features & Priorities" : "How Your Business Works"}
                 </h4>
                 <ul className="space-y-4">
                   {(currentService === 'lodging_bms' ? [
-                    "What is the biggest challenge in managing bookings today?",
-                    "Do you want guests to book and pay online themselves?",
-                    "Do you accept M-Pesa? Would you want that integrated?",
-                    "What is your rough budget for a professional system?"
+                    "What is the biggest challenge with bookings today?",
+                    "Would you like guests to book online?",
+                    "Would you like guests to pay by M-Pesa?",
+                    "How many rooms do you manage?"
                   ] : [
-                    currentService === 'web_dev' ? "Existing tech stack or preferences?" : "Current security posture and existing tools?",
-                    "Stakeholder availability for technical review?",
-                    "Hard deadlines and deployment constraints?"
+                    currentService === 'web_dev' ? "Do you already have a website, logo, or photos to use?" : "Have you had any security concerns or incidents before?",
+                    "Who will help make decisions about the project?",
+                    "Is there a date or event you need to be ready for?"
                   ]).map((q, i) => (
                     <li key={i} className={`text-neutral-400 bg-neutral-800/50 p-4 rounded-lg border-l-2 ${currentService === 'web_dev' ? 'border-orange-700' : currentService === 'cybersecurity' ? 'border-red-700' : 'border-blue-700'}`}>
                       {q}
@@ -578,12 +609,12 @@ const QuotationTool = () => {
               },
               {
                 title: "Review the Estimate Together",
-                desc: "Use the configuration to compare included features, one-off costs, and monthly responsibilities.",
+                desc: "Compare the options, upfront price, and any monthly costs before deciding what suits your business.",
                 icon: "✓"
               },
               {
                 title: "Plan Ongoing Support",
-                desc: "Choose a support arrangement that fits the required response time and the team's ability to maintain the solution.",
+                desc: "Choose support that fits your budget and the help you would like after launch.",
                 icon: "✓"
               }
             ]).map((tip, idx) => (
@@ -610,12 +641,12 @@ const QuotationTool = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="sample-modal-title"
-            className="bg-neutral-900 border border-neutral-800 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl"
+            className="bg-neutral-900 border border-neutral-800 rounded-2xl max-h-[90vh] max-w-lg w-full overflow-y-auto shadow-2xl"
           >
-            <div className="relative h-64 w-full bg-neutral-800">
+            <div className="relative h-48 w-full bg-neutral-800 sm:h-64">
               <img 
                 src={serviceData.basePrices[config.type]?.sample} 
-                alt={`Typical ${config.type.replace(/_/g, " ")} implementation`}
+                alt={`Example of a ${serviceData.labels.types[config.type] || config.type}`}
                 className="w-full h-full object-cover"
               />
               <button 
@@ -628,9 +659,9 @@ const QuotationTool = () => {
               </button>
             </div>
             <div className="p-6">
-              <h4 id="sample-modal-title" className="text-xl font-bold mb-2 capitalize">{t.sample_of} {config.type.replace(/_/g, ' ')}</h4>
+              <h4 id="sample-modal-title" className="text-xl font-bold mb-2">{t.sample_of} {serviceData.labels.types[config.type] || config.type}</h4>
               <p className="text-neutral-400 text-sm leading-relaxed mb-6">
-                {serviceData.basePrices[config.type]?.desc} This represents a typical implementation of our {serviceData.title} {config.type} tier.
+                {serviceData.basePrices[config.type]?.desc}
               </p>
               <div className="flex justify-end">
                 <button 
